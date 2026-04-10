@@ -1,2 +1,1 @@
-// apps/port-scanner/preload.js
-// IPC 채널은 Task 5에서 추가
+// preload.js - not used with nodeIntegration: true (Electron 4.x compatibility)
