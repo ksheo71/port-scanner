@@ -7,7 +7,7 @@ foreach ($line in $netstatOutput) {
     $line = $line.ToString().Trim()
 
     # TCP: TCP   0.0.0.0:80   0.0.0.0:0   LISTENING   1234
-    if ($line -match '^TCP\s+(\S+)\s+\S+\s+(\w+)\s+(\d+)$') {
+    if ($line -match '^TCP\s+(\S+)\s+\S+\s+(\S+)\s+(\d+)$') {
         $localAddr = $Matches[1]
         $state     = $Matches[2]
         $pid       = [int]$Matches[3]
@@ -42,7 +42,7 @@ foreach ($line in $netstatOutput) {
 }
 
 if ($result.Count -gt 0) {
-    $result | ConvertTo-Json -Compress
+    ConvertTo-Json -InputObject @($result) -Compress
 } else {
     Write-Output '[]'
 }
