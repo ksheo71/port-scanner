@@ -1,0 +1,15 @@
+{
+  "name": "port-scanner",
+  "version": "1.0.0",
+  "description": "Windows port scanner desktop app",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "jest"
+  },
+  "devDependencies": {
+    "electron": "^4.0.0",
+    "jest": "^23.0.0"
+  }
+}
